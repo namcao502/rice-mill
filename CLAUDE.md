@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+npm run dev          # Start dev server with Turbopack at http://localhost:3000
+npm run build        # Production build
+npm test             # Run all tests once (vitest run)
+npm run test:watch   # Run tests in watch mode
+
+# Run a single test file
+npx vitest run __tests__/Hero.test.tsx
+
+# Type check
+npx tsc --noEmit
+```
+
+## Business
+
+Rice mill service (Xay Xát Lúa Gạo) located in Long Thuận, Tây Ninh, Vietnam. Services: buying/selling rice paddy, selling rice/bran/broken rice, milling rice and corn, paddy storage with scheduled milling, home support. Phone: 0387 619 723. Open daily 6:00--18:00.
+
+## Architecture
+
+Single-page Next.js 15 (App Router) site. No database, no API routes -- pure static rendering.
+
+**Content centralization:** All UI strings (Vietnamese) live in `lib/content.ts` as named exports (`hero`, `serviceSection`, `services`, `contact`, `nav`, `footer`). Components import from there and never hardcode text. To change any copy, edit only `lib/content.ts`.
+
+**Component layout:**
+- `app/layout.tsx` -- root layout, renders `<Navbar />` globally above all pages
+- `app/page.tsx` -- composes the page: `<main>` wrapping Hero + Services + Contact, then `<Footer />` as a sibling outside `<main>`
+- `components/` -- one file per section (Navbar, Hero, Services, Contact, Footer); all are server components
+
+**Styling:** Tailwind CSS v4 with CSS-based theme config (no `tailwind.config.ts`). Theme tokens defined in `app/globals.css` under `@theme {}`. Brand colors: `bg-(--color-brand-green)` (#2d6a4f), `text-(--color-brand-gold)` (#d4a017), `bg-(--color-brand-light)` (#f8f5e6). Opacity modifiers work with named Tailwind colors (`bg-white/10`) but not with CSS variable references.
+
+**Testing:** Vitest + React Testing Library + jsdom. Globals (`test`, `expect`) enabled via `globals: true` in `vitest.config.ts` and typed via `"types": ["vitest/globals"]` in `tsconfig.json`. The `@` alias resolves to the project root. `vitest.setup.ts` imports `@testing-library/jest-dom/vitest`.
+
+**Scroll behavior:** Navbar is fixed (`z-50`). Sections `#dich-vu` and `#lien-he` use `scroll-mt-20` so the navbar doesn't overlap anchor targets. Hero uses `pt-20` to clear the navbar.
+
+**External links:** Address card links to Google Maps and uses `target="_blank" rel="noopener noreferrer"`, detected by checking `href.startsWith('http')` in `Contact.tsx`.

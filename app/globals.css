@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #2d6a4f;
+  --color-brand-gold: #d4a017;
+  --color-brand-light: #f8f5e6;
+  --font-family-sans: 'Be Vietnam Pro', sans-serif;
+}
+
+:root {
+  --color-brand-green: #2d6a4f;
+  --color-brand-gold: #d4a017;
+  --color-brand-light: #f8f5e6;
+  --font-display: 'Be Vietnam Pro', sans-serif;
+}
+
+@keyframes blobFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(16px, -20px) scale(1.03); }
+  66%       { transform: translate(-10px, 12px) scale(0.97); }
+}
+@keyframes blobFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-18px, 14px) scale(1.04); }
+  75%       { transform: translate(12px, -8px) scale(0.96); }
+}
+@keyframes blobFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(8px, 18px) scale(1.02); }
+}
+
+.blob-float-1 { animation: blobFloat1 12s ease-in-out infinite; }
+.blob-float-2 { animation: blobFloat2 15s ease-in-out infinite; }
+.blob-float-3 { animation: blobFloat3 10s ease-in-out infinite; }
+
+.font-display { font-family: var(--font-display); }
+
+html { scroll-behavior: smooth; }
