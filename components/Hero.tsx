@@ -1,62 +1,58 @@
 import { hero } from '@/lib/content'
-import { BlobA, BlobB, BlobC } from '@/components/Blobs'
+import MillScene from '@/components/MillScene'
+import TinRoof from '@/components/TinRoof'
+
+function Nail({ className }: { className: string }) {
+  return <span aria-hidden="true" className={`absolute size-2.5 rounded-full bg-(--color-brand-ink) ${className}`} />
+}
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-linear-to-br from-(--color-brand-green) to-green-800 text-white overflow-hidden pt-20">
-      {/* Animated blob decorations */}
-      <BlobA
-        className="blob-float-1 absolute -top-20 -left-32 w-[500px] text-(--color-brand-gold) opacity-20 pointer-events-none"
-      />
-      <BlobC
-        className="blob-float-3 absolute top-10 -right-20 w-[420px] text-green-300 opacity-[0.15] pointer-events-none"
-      />
-      <BlobB
-        className="blob-float-2 absolute -bottom-16 left-10 w-[280px] text-(--color-brand-gold) opacity-[0.15] pointer-events-none"
-      />
+    <section className="relative overflow-hidden pt-14">
+      <TinRoof />
+      {/* Cảnh trại xay: bảng hiệu bên trái, máy xay bên phải */}
+      <div className="px-4 sm:px-6">
+      <div className="relative mx-auto grid max-w-6xl items-end gap-8 pt-6 lg:grid-cols-[5fr_6fr] lg:gap-10 lg:pt-8">
+        <div className="lg:self-center lg:pb-28">
+          <div className="relative border-4 border-(--color-brand-ink) bg-(--color-brand-green) px-5 py-7 text-center text-(--color-brand-light) sm:px-8">
+            <Nail className="left-2 top-2" />
+            <Nail className="right-2 top-2" />
+            <Nail className="bottom-2 left-2" />
+            <Nail className="bottom-2 right-2" />
+            <h1 className="font-display">
+              <span className="block text-2xl sm:text-4xl">{hero.title}</span>{' '}
+              <span className="mt-1 block whitespace-nowrap text-[clamp(3rem,15vw,5.5rem)] leading-[1.2] text-(--color-brand-gold) lg:text-[5.25rem]">
+                {hero.titleAccent}
+              </span>
+            </h1>
+            <p className="mt-3 border-t-2 border-(--color-brand-gold) pt-3 font-semibold sm:text-lg">{hero.signLine}</p>
+          </div>
 
-      <div className="absolute inset-0 opacity-10 bg-cover bg-center" style={{ backgroundImage: "url('/rice-field.jpg')" }} />
+          <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-relaxed">{hero.subtitle}</p>
 
-      <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-        <div className="inline-block bg-(--color-brand-gold) text-green-900 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest mb-6">
-          {hero.badge}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={hero.ctaPrimaryHref}
+              className="whitespace-nowrap bg-(--color-brand-red) px-6 py-3.5 text-lg font-bold text-white hover:bg-(--color-brand-ink)"
+            >
+              {hero.ctaPrimary}
+            </a>
+            <a
+              href={hero.ctaSecondaryHref}
+              className="whitespace-nowrap py-3 text-lg font-semibold underline decoration-2 underline-offset-4 hover:text-(--color-brand-red)"
+            >
+              {hero.ctaSecondary}
+            </a>
+          </div>
         </div>
-
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-          {hero.title}<br />
-          <span className="italic text-(--color-brand-gold)">{hero.titleAccent}</span>
-        </h1>
-
-        <p className="text-lg md:text-xl text-green-100 mb-10 max-w-xl mx-auto leading-relaxed">
-          {hero.subtitle}
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href={hero.ctaPrimaryHref}
-            className="bg-(--color-brand-gold) text-green-900 font-bold px-8 py-4 rounded-full hover:bg-yellow-400 transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            {hero.ctaPrimary}
-          </a>
-          <a
-            href={hero.ctaSecondaryHref}
-            className="border-2 border-white/60 text-white font-semibold px-8 py-4 rounded-full hover:border-white hover:bg-white/10 transition-all"
-          >
-            {hero.ctaSecondary}
-          </a>
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-1/2 h-1/6 w-screen -translate-x-1/2 border-t-[3px] border-(--color-brand-ink) bg-(--color-brand-floor) lg:w-[200vw]"
+          />
+          <MillScene alt={hero.sceneAlt} className="relative block h-auto w-full" />
         </div>
       </div>
-
-      {/* Wave divider */}
-      <div aria-hidden="true" className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
-        <svg
-          viewBox="0 0 1440 60"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-auto block"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="white" />
-        </svg>
       </div>
     </section>
   )

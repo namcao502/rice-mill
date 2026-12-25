@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import Contact from '../components/Contact'
+import { contact } from '../lib/content'
 
 test('renders contact heading', () => {
   render(<Contact />)
@@ -17,8 +18,15 @@ test('renders address label', () => {
   expect(screen.getByText(/địa chỉ/i)).toBeInTheDocument()
 })
 
-test('renders icon circle for each contact item', () => {
+test('renders opening hours', () => {
   render(<Contact />)
-  const icons = screen.getAllByTestId('contact-icon')
-  expect(icons).toHaveLength(3)
+  expect(screen.getByText(contact.hours)).toBeInTheDocument()
+})
+
+test('map link opens safely in a new tab', () => {
+  render(<Contact />)
+  const link = screen.getByRole('link', { name: contact.mapLabel })
+  expect(link).toHaveAttribute('href', contact.mapHref)
+  expect(link).toHaveAttribute('target', '_blank')
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer')
 })

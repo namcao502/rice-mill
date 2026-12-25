@@ -1,32 +1,26 @@
 import { services, serviceSection } from '@/lib/content'
+import { ServiceIcon } from '@/components/Icons'
 
 export default function Services() {
   return (
-    <section id="dich-vu" className="py-24 px-6 bg-white scroll-mt-20">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-(--color-brand-green) font-semibold uppercase tracking-widest text-sm mb-3">
-            {serviceSection.badge}
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight">
+    <section id="dich-vu" className="scroll-mt-14 px-4 py-16 sm:px-6 lg:py-20">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[4fr_7fr] lg:gap-16">
+        <div>
+          <h2 className="font-display text-3xl leading-tight text-(--color-brand-green) sm:text-4xl">
             {serviceSection.title}
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">{serviceSection.subtitle}</p>
+          <p className="mt-4 max-w-md text-lg leading-relaxed">{serviceSection.subtitle}</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6">
-          {services.map((service, index) => (
-            <article
-              key={index}
-              className="bg-(--color-brand-light) rounded-2xl p-6 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-transparent hover:border-green-200 group"
-            >
-              <div
-                data-testid="service-icon"
-                className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-3xl mb-5 mx-auto group-hover:bg-(--color-brand-gold) group-hover:scale-110 transition-all duration-300"
-              >
-                {service.icon}
+        <div className="divide-y-2 divide-(--color-brand-floor) border-y-2 border-(--color-brand-floor)">
+          {services.map((service) => (
+            <article key={service.title} className="flex items-center gap-5 py-5 sm:gap-7">
+              <div data-testid="service-icon" className="size-16 shrink-0 sm:size-20">
+                <ServiceIcon name={service.icon} />
               </div>
-              <h3 className="font-display text-lg font-bold text-gray-800 mb-2">{service.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{service.description}</p>
+              <div>
+                <h3 className="text-xl font-bold sm:text-2xl">{service.title}</h3>
+                <p className="mt-1 leading-relaxed sm:text-lg">{service.description}</p>
+              </div>
             </article>
           ))}
         </div>

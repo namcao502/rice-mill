@@ -1,9 +1,10 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import Navbar from '../components/Navbar'
+import { nav } from '../lib/content'
 
 test('renders brand name', () => {
   render(<Navbar />)
-  expect(screen.getByText('Xay Xát Lúa Gạo')).toBeInTheDocument()
+  expect(screen.getByText(nav.brand)).toBeInTheDocument()
 })
 
 test('renders contact link with correct href', () => {
@@ -12,13 +13,7 @@ test('renders contact link with correct href', () => {
   expect(link).toHaveAttribute('href', '#lien-he')
 })
 
-test('renders hamburger button', () => {
+test('renders service link without needing a menu', () => {
   render(<Navbar />)
-  expect(screen.getByRole('button', { name: /menu/i })).toBeInTheDocument()
-})
-
-test('shows service link when mobile menu is opened', () => {
-  render(<Navbar />)
-  fireEvent.click(screen.getByRole('button', { name: /menu/i }))
-  expect(screen.getByText('Dịch vụ')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Dịch vụ' })).toHaveAttribute('href', '#dich-vu')
 })

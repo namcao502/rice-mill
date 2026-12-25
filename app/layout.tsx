@@ -1,16 +1,30 @@
 import type { Metadata } from 'next'
+import { Be_Vietnam_Pro, Paytone_One } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
+import { site } from '@/lib/content'
+
+const beVietnam = Be_Vietnam_Pro({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-be-vietnam',
+})
+
+const paytone = Paytone_One({
+  subsets: ['vietnamese', 'latin'],
+  weight: '400',
+  variable: '--font-paytone',
+})
 
 export const metadata: Metadata = {
-  title: 'Xay Xát Lúa Gạo - Dịch Vụ Xay Xát Chuyên Nghiệp',
-  description: 'Dịch vụ xay xát lúa gạo chất lượng cao, uy tín tại địa phương.',
+  title: site.title,
+  description: site.description,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
-      <body className="bg-(--color-brand-light) antialiased">
+    <html lang="vi" className={`${beVietnam.variable} ${paytone.variable}`}>
+      <body className="bg-(--color-brand-light) text-(--color-brand-ink) antialiased">
         <Navbar />
         {children}
       </body>

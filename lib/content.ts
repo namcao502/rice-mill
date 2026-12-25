@@ -1,74 +1,75 @@
+export const site = {
+  title: 'Xay Xát Lúa Gạo Tư Thăng - Long Thuận, Tây Ninh',
+  description:
+    'Xay lúa, xay bắp, mua bán lúa gạo, cám, tấm, nhận gửi lúa xay dần tại Long Thuận, Tây Ninh. Gọi 0387 619 723.',
+}
+
 export const hero = {
-  badge: 'Dịch vụ xay xát chuyên nghiệp',
-  title: 'Xay Xát Lúa Gạo Tư Thăng',
-  titleAccent: 'Chất Lượng Cao',
+  title: 'Xay Xát Lúa Gạo',
+  titleAccent: 'Tư Thăng',
+  signLine: 'Mua bán lúa, gạo, cám, tấm',
   subtitle:
-    'Mua bán lúa, gạo, cám, tấm. Xay xát lúa, bắp và nhận gửi lúa xay dần. ' +
-    'Hỗ trợ tận nhà -- phục vụ bà con nông dân tại Long Thuận, Tây Ninh.',
-  ctaPrimary: 'Liên hệ ngay',
-  ctaPrimaryHref: '#lien-he',
+    'Xay lúa, xay bắp, nhận gửi lúa xay dần cho bà con Long Thuận, Tây Ninh. ' +
+    'Cần tận nhà thì gọi một tiếng là có.',
+  ctaPrimary: 'Gọi 0387 619 723',
+  ctaPrimaryHref: 'tel:0387619723',
   ctaSecondary: 'Xem dịch vụ',
   ctaSecondaryHref: '#dich-vu',
+  sceneAlt:
+    'Hình vẽ trong trại xay: máy xay lúa chạy dây curoa, thúng gạo và bao lúa, ngoài cửa là đồng lúa chín.',
 }
 
 export const serviceSection = {
-  badge: 'Những gì chúng tôi cung cấp',
-  title: 'Dịch Vụ Của Chúng Tôi',
-  subtitle:
-    'Mang đến giải pháp xay xát toàn diện, uy tín và hiệu quả cho nông dân và doanh nghiệp.',
+  title: 'Dịch vụ của nhà máy',
+  subtitle: 'Bà con cần gì cứ ghé, hoặc gọi hỏi trước.',
 }
 
-export const services = [
+export type ServiceIconName = 'paddy' | 'sack' | 'mill' | 'store' | 'cart'
+
+export const services: { icon: ServiceIconName; title: string; description: string }[] = [
   {
-    icon: '🌾',
-    title: 'Mua / Bán Lúa',
-    description:
-      'Thu mua lúa tươi từ nông dân với giá cạnh tranh, thanh toán nhanh. Bán lúa giống đảm bảo chất lượng.',
+    icon: 'mill',
+    title: 'Xay lúa, xay bắp',
+    description: 'Chở lúa, bắp hay nông sản khác tới, nhà máy xay cho.',
   },
   {
-    icon: '🛍️',
-    title: 'Bán Gạo, Cám, Tấm',
-    description:
-      'Cung cấp gạo trắng, cám và tấm chất lượng cao, giá hợp lý cho hộ gia đình và thương lái.',
+    icon: 'paddy',
+    title: 'Mua, bán lúa',
+    description: 'Thu mua lúa tươi của bà con, trả tiền nhanh. Có bán lúa giống.',
   },
   {
-    icon: '⚙️',
-    title: 'Xay Xát Lúa, Bắp,...',
-    description:
-      'Xay xát lúa, bắp và các loại nông sản với máy móc hiện đại, nhanh chóng và hiệu quả.',
+    icon: 'sack',
+    title: 'Bán gạo, cám, tấm',
+    description: 'Gạo trắng, cám, tấm bán cho hộ gia đình và thương lái.',
   },
   {
-    icon: '📦',
-    title: 'Nhận Gửi Lúa Xay Dần',
-    description:
-      'Nhận gửi lúa tại kho nhà máy, xay xát theo từng đợt theo nhu cầu, an toàn và tiện lợi.',
+    icon: 'store',
+    title: 'Gửi lúa, xay dần',
+    description: 'Gửi lúa tại kho nhà máy, ăn tới đâu xay tới đó.',
   },
   {
-    icon: '🚚',
-    title: 'Hỗ Trợ Tận Nhà',
-    description:
-      'Hỗ trợ vận chuyển, thu mua và tư vấn tận nơi trong khu vực. Gọi là có mặt.',
+    icon: 'cart',
+    title: 'Tới tận nhà',
+    description: 'Chở lúa, thu mua, hỏi han tận nơi trong vùng. Gọi là có mặt.',
   },
 ]
 
 export const contact = {
-  sectionBadge: 'Đặt hàng và tư vấn',
-  sectionTitle: 'Liên Hệ Với Chúng Tôi',
-  sectionSubtitle:
-    'Liên hệ ngay hôm nay để được tư vấn miễn phí và nhận báo giá tốt nhất.',
+  sectionTitle: 'Liên hệ nhà máy',
+  sectionSubtitle: 'Hỏi giá lúa, giá gạo hay hẹn giờ xay, bà con cứ gọi.',
   phone: '0387619723',
   phoneDisplay: '0387 619 723',
   phoneLabel: 'Số điện thoại',
   address: 'Ngã 3, Ấp Ngã Tắc, Xã Long Thuận, Tỉnh Tây Ninh',
   addressLabel: 'Địa chỉ',
-  hours: 'Hàng ngày: 6:00 - 18:00',
+  hours: '6:00 đến 18:00, ngày nào cũng mở',
   hoursLabel: 'Giờ làm việc',
-  ctaLabel: 'Gọi ngay: 0387 619 723',
   mapHref: 'https://maps.app.goo.gl/Vh8pHf8ci4baVhCY9',
+  mapLabel: 'Xem đường đi',
 }
 
 export const nav = {
-  brand: 'Xay Xát Lúa Gạo',
+  brand: 'Xay Xát Tư Thăng',
   contactLabel: 'Liên hệ',
   contactHref: '#lien-he',
   serviceLabel: 'Dịch vụ',
@@ -76,7 +77,6 @@ export const nav = {
 }
 
 export const footer = {
-  brand: 'Xay Xát Lúa Gạo',
-  tagline: 'Dịch vụ xay xát chuyên nghiệp, uy tín tại địa phương.',
-  copyrightOwner: 'Xay Xát Lúa Gạo',
+  brand: 'Xay Xát Lúa Gạo Tư Thăng',
+  tagline: 'Cảm ơn bà con đã ghé.',
 }

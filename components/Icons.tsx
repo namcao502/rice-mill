@@ -1,0 +1,74 @@
+import type { ReactNode } from 'react'
+import type { ServiceIconName } from '@/lib/content'
+
+function Drawing({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="h-full w-full"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="#33271a"
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {children}
+    </svg>
+  )
+}
+
+const drawings: Record<ServiceIconName, ReactNode> = {
+  mill: (
+    <>
+      <path d="M20 44L16 60M44 44L48 60" strokeWidth="4" />
+      <path d="M12 6H52L40 24H24Z" fill="#d9ab45" />
+      <rect x="18" y="24" width="28" height="22" rx="2" fill="#2b5a48" />
+      <circle cx="19" cy="37" r="9" fill="#9c9a8f" />
+      <path d="M19 28V46M10 37H28" />
+      <path d="M46 34L58 44V51L46 42Z" fill="#2b5a48" />
+    </>
+  ),
+  paddy: (
+    <>
+      <path d="M14 60Q22 30 46 12" />
+      {[[22, 38], [28, 29], [36, 20]].map(([x, y]) => (
+        <g key={x} fill="#d9ab45">
+          <path d={`M${x} ${y}q-12-2-12-13q11 2 12 13z`} />
+          <path d={`M${x} ${y + 2}q12 5 18-5q-10-6-18 5z`} />
+        </g>
+      ))}
+      <path d="M46 12q-2-8 6-10q5 7-6 10z" fill="#d9ab45" />
+      <path d="M16 54Q30 46 44 54Q30 62 16 54Z" fill="#6d8a5e" />
+    </>
+  ),
+  sack: (
+    <>
+      <path d="M14 58Q6 36 16 22L25 17L22 6Q32 11 42 6L39 17L48 22Q58 36 50 58Q32 62 14 58Z" fill="#cdb07a" />
+      <path d="M24 17Q32 21 40 17" stroke="#a3341f" strokeWidth="4" />
+      <path d="M22 46Q32 30 42 46Z" fill="#fbf8ee" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M10 26V58H54V26" fill="#efeadb" />
+      <path d="M4 28L32 6L60 28Z" fill="#9c9a8f" />
+      <path d="M22 27V19M32 27V11M42 27V19" />
+      <path d="M18 58Q14 46 22 42Q30 46 27 58ZM37 58Q34 46 42 42Q50 46 46 58ZM27 46Q25 36 32 32Q39 36 37 46Z" fill="#cdb07a" />
+    </>
+  ),
+  cart: (
+    <>
+      <path d="M24 42V30Q22 20 30 20Q36 20 34 30V42Z" fill="#cdb07a" />
+      <path d="M36 42V32Q34 22 42 22Q50 22 48 32V42Z" fill="#cdb07a" />
+      <path d="M4 26L14 42H58V48H14" fill="#6d4a2c" />
+      <circle cx="36" cy="50" r="10" fill="#9c9a8f" />
+      <path d="M36 40V60M26 50H46" />
+    </>
+  ),
+}
+
+export function ServiceIcon({ name }: { name: ServiceIconName }) {
+  return <Drawing>{drawings[name]}</Drawing>
+}

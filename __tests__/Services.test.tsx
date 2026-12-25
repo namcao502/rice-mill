@@ -13,7 +13,7 @@ test('renders at least 3 service cards', () => {
   expect(cards.length).toBeGreaterThanOrEqual(3)
 })
 
-test('renders icon circle for each service', () => {
+test('renders icon for each service', () => {
   render(<Services />)
   const icons = screen.getAllByTestId('service-icon')
   expect(icons).toHaveLength(services.length)
