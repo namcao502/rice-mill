@@ -43,3 +43,5 @@ Single-page Next.js 15 (App Router) site. No database, no API routes -- pure sta
 **External links:** The map link in `Contact.tsx` goes to Google Maps with `target="_blank" rel="noopener noreferrer"`.
 
 **Deployment:** `next.config.ts` sets `output: 'export'`, so `npm run build` writes a static site to `out/` (`next start` does not work). Cloudflare Workers Builds runs the build, then `npx wrangler deploy`, which uploads `out/` as configured in `wrangler.jsonc`. Without that file wrangler tries to set up OpenNext and fails.
+
+**Site icons:** `app/icon.svg` is the source drawing (rice ear on signboard green). `app/favicon.ico`, `app/apple-icon.png` and `public/icon-{192,512}.png` (used by `app/manifest.ts`) are rendered from it; re-render them if the SVG changes.

@@ -1,4 +1,5 @@
 export const site = {
+  shortName: 'Tư Thăng',
   title: 'Xay Xát Lúa Gạo Tư Thăng - Long Thuận, Tây Ninh',
   description:
     'Xay lúa, xay bắp, mua bán lúa gạo, cám, tấm, nhận gửi lúa xay dần tại Long Thuận, Tây Ninh. Gọi 0387 619 723.',

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { ServiceIconName } from '@/lib/content'
 
-function Drawing({ children }: { children: ReactNode }) {
+function Drawing({ children, stroke = '#33271a' }: { children: ReactNode; stroke?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -9,7 +9,7 @@ function Drawing({ children }: { children: ReactNode }) {
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      stroke="#33271a"
+      stroke={stroke}
       strokeWidth="2.5"
       strokeLinejoin="round"
       strokeLinecap="round"
@@ -71,4 +71,31 @@ const drawings: Record<ServiceIconName, ReactNode> = {
 
 export function ServiceIcon({ name }: { name: ServiceIconName }) {
   return <Drawing>{drawings[name]}</Drawing>
+}
+
+const contactDrawings = {
+  phone: (
+    <path d="M14 8L24 6L30 20L23 26Q28 36 38 41L44 34L58 40L56 50Q53 57 45 56Q12 50 8 19Q7 11 14 8Z" strokeWidth="4" />
+  ),
+  place: (
+    <>
+      <path d="M32 58Q12 38 12 25A20 19 0 0 1 52 25Q52 38 32 58Z" strokeWidth="4" />
+      <circle cx="32" cy="25" r="7" strokeWidth="4" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="32" cy="32" r="25" strokeWidth="4" />
+      <path d="M32 16V32L43 39" strokeWidth="4" />
+    </>
+  ),
+}
+
+/** Nét vàng, dùng trên nền sơn xanh. */
+export function ContactIcon({ name }: { name: keyof typeof contactDrawings }) {
+  return (
+    <span data-testid="contact-icon" className="block size-7 shrink-0">
+      <Drawing stroke="#e3b23c">{contactDrawings[name]}</Drawing>
+    </span>
+  )
 }

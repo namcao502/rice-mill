@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Be_Vietnam_Pro, Paytone_One } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
@@ -19,6 +19,10 @@ const paytone = Paytone_One({
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
+}
+
+export const viewport: Viewport = {
+  themeColor: '#2b5a48',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

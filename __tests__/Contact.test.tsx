@@ -30,3 +30,8 @@ test('map link opens safely in a new tab', () => {
   expect(link).toHaveAttribute('target', '_blank')
   expect(link).toHaveAttribute('rel', 'noopener noreferrer')
 })
+
+test('renders an icon for phone, address and hours', () => {
+  render(<Contact />)
+  expect(screen.getAllByTestId('contact-icon')).toHaveLength(3)
+})

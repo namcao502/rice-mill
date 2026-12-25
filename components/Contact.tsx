@@ -1,4 +1,5 @@
 import { contact } from '@/lib/content'
+import { ContactIcon } from '@/components/Icons'
 
 export default function Contact() {
   return (
@@ -10,7 +11,10 @@ export default function Contact() {
         <div>
           <h2 className="font-display text-3xl leading-tight sm:text-4xl">{contact.sectionTitle}</h2>
           <p className="mt-4 text-lg leading-relaxed">{contact.sectionSubtitle}</p>
-          <p className="mt-8 font-semibold">{contact.phoneLabel}</p>
+          <p className="mt-8 flex items-center gap-3 font-semibold">
+            <ContactIcon name="phone" />
+            {contact.phoneLabel}
+          </p>
           <a
             href={`tel:${contact.phone}`}
             className="inline-block whitespace-nowrap font-display text-[clamp(2.5rem,11.5vw,5rem)] leading-tight text-(--color-brand-gold) underline-offset-8 hover:underline lg:text-[4.75rem]"
@@ -20,8 +24,11 @@ export default function Contact() {
         </div>
         <dl className="space-y-8 self-end text-lg sm:text-xl">
           <div>
-            <dt className="text-base font-semibold">{contact.addressLabel}</dt>
-            <dd className="mt-1 leading-relaxed">
+            <dt className="flex items-center gap-3 text-base font-semibold">
+              <ContactIcon name="place" />
+              {contact.addressLabel}
+            </dt>
+            <dd className="mt-2 leading-relaxed">
               {contact.address}
               <a
                 href={contact.mapHref}
@@ -34,8 +41,11 @@ export default function Contact() {
             </dd>
           </div>
           <div>
-            <dt className="text-base font-semibold">{contact.hoursLabel}</dt>
-            <dd className="mt-1 leading-relaxed">{contact.hours}</dd>
+            <dt className="flex items-center gap-3 text-base font-semibold">
+              <ContactIcon name="clock" />
+              {contact.hoursLabel}
+            </dt>
+            <dd className="mt-2 leading-relaxed">{contact.hours}</dd>
           </div>
         </dl>
       </div>
