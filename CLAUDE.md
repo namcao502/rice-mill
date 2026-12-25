@@ -19,7 +19,7 @@ npx tsc --noEmit
 
 ## Business
 
-Rice mill service (Xay Xát Lúa Gạo) located in Long Thuận, Tây Ninh, Vietnam. Services: buying/selling rice paddy, selling rice/bran/broken rice, milling rice and corn, paddy storage with scheduled milling, home support. Phone: 0387 619 723. Open daily 6:00--18:00.
+Rice mill service (Xay Xát Lúa Gạo) located in Long Thuận, Tây Ninh, Vietnam. Services: buying/selling rice paddy (buys sun-dried paddy only, no fresh paddy; does not sell seed), selling rice/bran/broken rice, milling rice and corn, paddy storage with scheduled milling, home support. Phone: 0387 619 723. Open daily 6:00--18:00.
 
 ## Architecture
 

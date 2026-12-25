@@ -38,7 +38,7 @@ export const services: { icon: ServiceIconName; title: string; description: stri
   {
     icon: 'paddy',
     title: 'Mua, bán lúa',
-    description: 'Thu mua lúa tươi của bà con, trả tiền nhanh. Có bán lúa giống.',
+    description: 'Thu mua lúa đã phơi khô của bà con, trả tiền nhanh.',
   },
   {
     icon: 'sack',
