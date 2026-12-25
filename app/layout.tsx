@@ -17,8 +17,20 @@ const paytone = Paytone_One({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'vi_VN',
+    url: '/',
+    siteName: site.shortName,
+    title: site.title,
+    description: site.description,
+    images: [{ url: '/chia-se.png', width: 1200, height: 630, alt: site.shareImageAlt }],
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const viewport: Viewport = {

@@ -1,8 +1,10 @@
 export const site = {
+  url: 'https://rice-mill.workday.com.de',
   shortName: 'Tư Thăng',
   title: 'Xay Xát Lúa Gạo Tư Thăng - Long Thuận, Tây Ninh',
   description:
     'Xay lúa, xay bắp, mua bán lúa gạo, cám, tấm, nhận gửi lúa xay dần tại Long Thuận, Tây Ninh. Gọi 0387 619 723.',
+  shareImageAlt: 'Bảng hiệu Xay Xát Lúa Gạo Tư Thăng bên dàn máy xay lúa',
 }
 
 export const hero = {
