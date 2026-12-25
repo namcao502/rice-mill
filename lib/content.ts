@@ -13,7 +13,7 @@ export const hero = {
   signLine: 'Mua bán lúa, gạo, cám, tấm',
   subtitle:
     'Xay lúa, xay bắp, nhận gửi lúa xay dần cho bà con Long Thuận, Tây Ninh. ' +
-    'Cần tận nhà thì gọi một tiếng là có.',
+    'Cần chở lúa tận nhà thì gọi hỏi trước.',
   ctaPrimary: 'Gọi 0387 619 723',
   ctaPrimaryHref: 'tel:0387619723',
   ctaSecondary: 'Xem dịch vụ',
@@ -33,12 +33,12 @@ export const services: { icon: ServiceIconName; title: string; description: stri
   {
     icon: 'mill',
     title: 'Xay lúa, xay bắp',
-    description: 'Chở lúa, bắp hay nông sản khác tới, nhà máy xay cho.',
+    description: 'Nhận xay lúa, xay bắp. Nông sản khác thì gọi hỏi trước.',
   },
   {
     icon: 'paddy',
     title: 'Mua, bán lúa',
-    description: 'Thu mua lúa đã phơi khô của bà con, trả tiền nhanh.',
+    description: 'Mua lúa đã phơi khô, không mua lúa tươi. Giá cả gọi hỏi trước.',
   },
   {
     icon: 'sack',
@@ -48,24 +48,24 @@ export const services: { icon: ServiceIconName; title: string; description: stri
   {
     icon: 'store',
     title: 'Gửi lúa, xay dần',
-    description: 'Gửi lúa tại kho nhà máy, ăn tới đâu xay tới đó.',
+    description: 'Gửi lúa tại kho nhà máy, cần bao nhiêu xay bấy nhiêu.',
   },
   {
     icon: 'cart',
     title: 'Tới tận nhà',
-    description: 'Chở lúa, thu mua, hỏi han tận nơi trong vùng. Gọi là có mặt.',
+    description: 'Chở lúa, thu mua tận nơi trong vùng. Gọi trước để nhà máy sắp xếp.',
   },
 ]
 
 export const contact = {
   sectionTitle: 'Liên hệ nhà máy',
-  sectionSubtitle: 'Hỏi giá lúa, giá gạo hay hẹn giờ xay, bà con cứ gọi.',
+  sectionSubtitle: 'Hỏi giá lúa, giá gạo hay cần xay lúa, bà con cứ gọi.',
   phone: '0387619723',
   phoneDisplay: '0387 619 723',
   phoneLabel: 'Số điện thoại',
   address: 'Ngã 3, Ấp Ngã Tắc, Xã Long Thuận, Tỉnh Tây Ninh',
   addressLabel: 'Địa chỉ',
-  hours: '6:00 đến 18:00, ngày nào cũng mở',
+  hours: '6:00 đến 18:00 hằng ngày. Lễ, Tết nên gọi trước.',
   hoursLabel: 'Giờ làm việc',
   mapHref: 'https://maps.app.goo.gl/Vh8pHf8ci4baVhCY9',
   mapLabel: 'Xem đường đi',
