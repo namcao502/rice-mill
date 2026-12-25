@@ -41,3 +41,5 @@ Single-page Next.js 15 (App Router) site. No database, no API routes -- pure sta
 **Scroll behavior:** Navbar is fixed (`z-50`). Sections `#dich-vu` and `#lien-he` use `scroll-mt-14` so the navbar doesn't overlap anchor targets. Hero uses `pt-14` to clear the navbar.
 
 **External links:** The map link in `Contact.tsx` goes to Google Maps with `target="_blank" rel="noopener noreferrer"`.
+
+**Deployment:** `next.config.ts` sets `output: 'export'`, so `npm run build` writes a static site to `out/` (`next start` does not work). Cloudflare Workers Builds runs the build, then `npx wrangler deploy`, which uploads `out/` as configured in `wrangler.jsonc`. Without that file wrangler tries to set up OpenNext and fails.

@@ -5,6 +5,9 @@ node_modules
 .next
 out
 
+# Cloudflare
+.wrangler
+
 # build
 dist
 tsconfig.tsbuildinfo

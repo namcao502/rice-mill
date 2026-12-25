@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "rice-mill",
+  "compatibility_date": "2026-12-17",
+  // Trang tĩnh do `npm run build` xuất ra, không cần máy chủ
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
