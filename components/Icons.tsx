@@ -22,12 +22,14 @@ function Drawing({ children, stroke = '#33271a' }: { children: ReactNode; stroke
 const drawings: Record<ServiceIconName, ReactNode> = {
   mill: (
     <>
-      <path d="M20 44L16 60M44 44L48 60" strokeWidth="4" />
-      <path d="M12 6H52L40 24H24Z" fill="#d9ab45" />
-      <rect x="18" y="24" width="28" height="22" rx="2" fill="#2b5a48" />
-      <circle cx="19" cy="37" r="9" fill="#9c9a8f" />
-      <path d="M19 28V46M10 37H28" />
-      <path d="M46 34L58 44V51L46 42Z" fill="#2b5a48" />
+      <path d="M16 52V61M44 52V61" strokeWidth="4" />
+      <path d="M8 4H52L39 17H21Z" fill="#c9c7bc" />
+      <path d="M20 17H40L44 23V33H16V23Z" fill="#a3341f" />
+      <path d="M16 27H7M7 22V32" />
+      <rect x="10" y="33" width="40" height="20" fill="#aeaca1" />
+      <path d="M32 40H44M32 46H44" />
+      <circle cx="20" cy="43" r="6" fill="#4b4a44" />
+      <path d="M50 40L60 48V55L50 50Z" fill="#d9ab45" />
     </>
   ),
   paddy: (

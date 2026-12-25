@@ -17,7 +17,7 @@ export const hero = {
   ctaSecondary: 'Xem dịch vụ',
   ctaSecondaryHref: '#dich-vu',
   sceneAlt:
-    'Hình vẽ trong trại xay: máy xay lúa chạy dây curoa, thúng gạo và bao lúa, ngoài cửa là đồng lúa chín.',
+    'Hình vẽ dàn máy trong trại xay: máy sàng, gầu tải, máy bóc vỏ trấu, máy xát trắng và thúng gạo, ngoài cửa là đồng lúa chín.',
 }
 
 export const serviceSection = {

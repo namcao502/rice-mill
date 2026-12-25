@@ -11,6 +11,28 @@ function Sack({ x, y, flip = false }: { x: number; y: number; flip?: boolean }) 
   )
 }
 
+/** Một máy: phễu inox, đầu máy đỏ có tay quay, thân inox, chân sắt chạm nền ở y=424. */
+function MillUnit({ x, y, grain }: { x: number; y: number; grain: string }) {
+  const foot = 424 - y
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M8 150V${foot}M84 150V${foot}`} strokeWidth="8" />
+      <path d="M0 0H92L62 38H30Z" fill="#c9c7bc" />
+      <path d="M12 0Q46-20 80 0Z" fill={grain} />
+      <path d="M26 38H66L74 52V80H18V52Z" fill="#a3341f" />
+      <path d="M18 62H2M2 54V70" strokeWidth="5" />
+      <circle cx="46" cy="60" r="9" fill="#7c2716" />
+      <rect x="0" y="80" width="92" height="72" fill="#aeaca1" />
+      <rect x="50" y="90" width="32" height="26" fill="#dedbcf" strokeWidth="2" />
+      <path d="M50 126H82M50 134H82M50 142H82" strokeWidth="2" />
+    </g>
+  )
+}
+
+/**
+ * Dàn máy theo đúng đường đi của hạt lúa, từ trái sang phải:
+ * sàng tạp chất -> gầu tải -> máy bóc vỏ trấu -> máy xát trắng -> thúng gạo.
+ */
 export default function MillScene({ alt, className }: { alt: string; className?: string }) {
   return (
     <svg
@@ -24,78 +46,91 @@ export default function MillScene({ alt, className }: { alt: string; className?:
       strokeLinejoin="round"
       strokeLinecap="round"
     >
-      {/* Ngoài cửa: trời, hàng cây, đồng lúa */}
-      <g stroke="none">
-        <rect x="40" y="20" width="560" height="380" fill="#cfdcd2" />
-        <path d="M40 222Q70 196 104 212Q140 184 176 208Q220 194 256 212Q320 190 370 210Q420 188 470 210Q520 192 600 214V250H40Z" fill="#6d8a5e" />
-        <rect x="40" y="236" width="560" height="164" fill="#d9ab45" />
-        <path d="M40 262H600V276H40ZM40 306H600V326H40Z" fill="#c5923a" />
-      </g>
-      {/* Cây dừa */}
-      <g fill="none" stroke="#4d6b45" strokeWidth="7">
-        <path d="M526 236Q520 170 534 112" stroke="#7a5b3a" />
-        <path d="M534 112Q508 92 486 116M534 112Q504 110 496 140M534 112Q536 82 566 84M534 112Q562 104 580 126M534 112Q556 122 560 148M534 112Q518 86 500 84" />
-      </g>
-      {/* Bông lúa gần cửa */}
-      <g fill="none" stroke="#a5762a" strokeWidth="2.5">
-        {Array.from({ length: 21 }, (_, i) => (
-          <path key={i} d={`M${56 + i * 26} 400q-2-34 ${i % 2 ? 9 : -9}-50`} />
-        ))}
-      </g>
+      {/* Vách gạch quét vôi */}
+      <rect x="24" y="16" width="592" height="384" fill="#d6cdb6" stroke="none" />
+      <path
+        d="M60 70H104M104 70V92M70 178H120M84 178V200M176 120H222M200 120V142M330 62H380M352 62V84M410 96H444"
+        stroke="#b3a88d"
+        strokeWidth="2"
+      />
 
-      {/* Khung cửa gỗ. Nền xi măng (từ y=400) do Hero vẽ, chạy hết bề ngang trang */}
+      {/* Cửa mở ra đồng lúa */}
+      <g stroke="none">
+        <rect x="470" y="70" width="126" height="330" fill="#cfdcd2" />
+        <path d="M470 226Q490 204 512 216Q540 196 562 214Q580 204 596 212V250H470Z" fill="#6d8a5e" />
+        <rect x="470" y="240" width="126" height="160" fill="#d9ab45" />
+        <path d="M470 264H596V276H470ZM470 304H596V320H470Z" fill="#c5923a" />
+      </g>
+      <g fill="none" stroke="#4d6b45" strokeWidth="6">
+        <path d="M546 238Q540 184 550 142" stroke="#7a5b3a" />
+        <path d="M550 142Q528 126 510 146M550 142Q524 142 518 166M550 142Q552 116 576 118M550 142Q574 136 588 156M550 142Q568 152 570 172M550 142Q538 120 522 118" />
+      </g>
+      <path d="M470 400V70H596V400" fill="none" stroke="#6d4a2c" strokeWidth="12" strokeLinecap="butt" />
+
+      {/* Khung gỗ. Nền xi măng (từ y=400) do Hero vẽ, chạy hết bề ngang trang */}
       <g fill="#6d4a2c">
-        <rect x="24" y="14" width="22" height="392" />
-        <rect x="594" y="14" width="22" height="392" />
+        <rect x="24" y="14" width="18" height="392" />
+        <rect x="598" y="14" width="18" height="392" />
         <rect x="10" y="4" width="620" height="24" />
       </g>
 
-      {/* Dây curoa */}
-      <path d="M126 311L262 246M134 401L270 310" strokeWidth="6" />
+      {/* Gầu tải: đưa lúa lên cao rồi đổ xuống máy bóc vỏ */}
+      <path d="M284 66L356 116L346 138L284 98Z" fill="#8d8b80" />
+      <rect x="236" y="70" width="46" height="352" fill="#9c9a8f" />
+      <path d="M244 70V400" stroke="#c3c0b2" strokeWidth="5" />
+      <path d="M236 170H282M236 270H282M236 366H282" strokeWidth="2" />
+      <path d="M228 98V60Q228 42 259 42Q290 42 290 60V98Z" fill="#aeaca1" />
+      <rect x="196" y="58" width="32" height="24" rx="4" fill="#2b5a48" />
+      <path d="M204 58V82M212 58V82M220 58V82" strokeWidth="1.5" />
+      <path d="M228 432V384H290V432Z" fill="#8d8b80" />
 
-      {/* Đầu máy nổ */}
+      {/* Máy sàng tạp chất */}
       <g>
-        <path d="M74 424V408H196V424Z" fill="#6d4a2c" />
-        <rect x="84" y="326" width="104" height="82" rx="6" fill="#a3341f" />
-        <rect x="96" y="302" width="58" height="24" fill="#7d7a6f" />
-        <path d="M172 326V282H190" fill="none" strokeWidth="8" />
-        <path d="M168 346H180M168 358H180M168 370H180" />
+        <path d="M60 400V434M168 400V434" strokeWidth="9" />
+        <path d="M54 238H146L116 282H84Z" fill="#3a6f8f" />
+        <path d="M64 238Q100 214 136 238Z" fill="#d9ab45" />
+        <path d="M46 282H150L176 324V412H46Z" fill="#2f5f7e" />
+        <path d="M150 282L176 324H132L112 282Z" fill="#c9c7bc" />
+        <path d="M132 340L240 372V396L132 384Z" fill="#3a6f8f" />
+        <path d="M146 344L236 371" stroke="#d9ab45" strokeWidth="7" />
+        <path d="M158 356V382M180 362V385M202 369V388" strokeWidth="1.5" />
       </g>
       <g className="flywheel">
-        <circle cx="130" cy="356" r="45" fill="#4b4a44" />
-        <circle cx="130" cy="356" r="32" fill="#9c9a8f" />
-        <path d="M130 324V388M98 356H162" strokeWidth="7" />
-        <circle cx="130" cy="356" r="8" fill="#e3b23c" />
+        <circle cx="86" cy="358" r="30" fill="#4b4a44" />
+        <path d="M86 336V380M64 358H108" stroke="#9c9a8f" strokeWidth="6" />
+        <circle cx="86" cy="358" r="6" fill="#e3b23c" />
       </g>
 
-      {/* Máy xay */}
-      <g>
-        <path d="M270 330L258 430M392 330L404 430M264 384H398" strokeWidth="11" />
-        <path d="M242 82H420L366 178H296Z" fill="#3c7a61" />
-        <path d="M242 82Q286 52 330 60Q380 54 420 82Z" fill="#d9ab45" />
-        <rect x="262" y="178" width="138" height="154" rx="6" fill="#2b5a48" />
-        <rect x="286" y="198" width="90" height="42" rx="3" fill="#efeadb" />
-        <path d="M331 232V212M331 222Q318 220 317 208Q330 208 331 222M331 222Q344 220 345 208Q332 208 331 222" fill="#d9ab45" strokeWidth="2" />
-        <path d="M322 262H386M322 276H386M322 290H386" />
-        <path d="M400 270L456 318V346L400 312Z" fill="#3c7a61" />
+      {/* Máy bóc vỏ trấu trên chân cao, mô tơ kéo dây curoa bên dưới */}
+      <MillUnit x={306} y={138} grain="#d9ab45" />
+      <path d="M392 262L426 252" strokeWidth="18" />
+      <path d="M392 262L426 252" stroke="#aeaca1" strokeWidth="12" />
+      <path d="M302 266L322 384M346 262L366 382" strokeWidth="4" />
+      <path d="M340 420V408H396V420Z" fill="#6d4a2c" />
+      <rect x="344" y="364" width="54" height="46" rx="8" fill="#2b5a48" />
+      <path d="M364 366V408M374 366V408M384 366V408" strokeWidth="2" />
+      <g className="flywheel">
+        <circle cx="324" cy="264" r="22" fill="#4b4a44" />
+        <path d="M324 248V280M308 264H340" stroke="#9c9a8f" strokeWidth="5" />
+        <circle cx="324" cy="264" r="5" fill="#e3b23c" />
       </g>
       <g className="flywheel">
-        <circle cx="266" cy="278" r="32" fill="#4b4a44" />
-        <path d="M266 254V302M242 278H290" stroke="#9c9a8f" strokeWidth="6" />
-        <circle cx="266" cy="278" r="6" fill="#e3b23c" />
+        <circle cx="344" cy="386" r="22" fill="#4b4a44" />
+        <path d="M344 370V402M328 386H360" stroke="#9c9a8f" strokeWidth="5" />
+        <circle cx="344" cy="386" r="5" fill="#e3b23c" />
       </g>
 
-      {/* Gạo chảy xuống thúng */}
-      <path d="M444 330Q462 352 460 396H474Q476 344 456 322Z" fill="#fbf8ee" strokeWidth="2" />
-      <path d="M422 398Q466 362 512 398Z" fill="#fbf8ee" />
-      <path d="M412 398H522Q518 432 496 444H438Q416 432 412 398Z" fill="#b98a4a" />
-      <path d="M418 414H516M428 432H506M440 400L446 442M467 400V442M494 400L488 442" strokeWidth="1.5" />
-      <path d="M410 398H524" strokeWidth="6" stroke="#6d4a2c" />
+      {/* Máy xát trắng, gạo chảy xuống thúng */}
+      <MillUnit x={408} y={250} grain="#e9dcb8" />
+      <path d="M500 344L528 366V384L500 372Z" fill="#aeaca1" />
+      <path d="M520 374Q530 386 528 410H540Q542 384 528 366Z" fill="#fbf8ee" strokeWidth="2" />
+      <path d="M496 414Q532 384 572 414Z" fill="#fbf8ee" />
+      <path d="M486 414H582Q578 444 560 456H508Q490 444 486 414Z" fill="#b98a4a" />
+      <path d="M492 429H576M500 444H568M512 416L517 454M534 416V454M556 416L551 454" strokeWidth="1.5" />
+      <path d="M484 414H584" strokeWidth="6" stroke="#6d4a2c" />
 
       {/* Bao lúa */}
-      <Sack x={572} y={380} flip />
-      <Sack x={544} y={456} />
-      <Sack x={596} y={462} flip />
+      <Sack x={598} y={464} flip />
     </svg>
   )
 }
