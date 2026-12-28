@@ -34,7 +34,7 @@ Single-page Next.js 15 (App Router) site. No database, no API routes -- pure sta
 
 **Styling:** Tailwind CSS v4 with CSS-based theme config (no `tailwind.config.ts`). Theme tokens defined in `app/globals.css` under `@theme {}`. Brand colors: `bg-(--color-brand-green)` (#2b5a48), `text-(--color-brand-gold)` (#e3b23c), `bg-(--color-brand-light)` (#efeadb), plus `brand-red`, `brand-wood`, `brand-ink`, `brand-floor`. Fonts load through `next/font` in `app/layout.tsx`: Paytone One (`font-display`, signboard lettering) and Be Vietnam Pro (body).
 
-**Visual direction:** a countryside mill house -- tin roof, hand-painted signboard, limewashed wall, cement floor. Keep it plain: flat paint colors, square corners, drawn SVG icons; no gradients, glass effects, pills or emoji. Opacity modifiers work with named Tailwind colors (`bg-white/10`) but not with CSS variable references.
+**Visual direction:** `MillScene` is drawn from a photo of the mill's real machine (weathered timber frame and sieve box, twin-leg elevator, big flywheel, red hopper huller, red sacks, brick wall); keep it recognisable. Overall look: a countryside mill house -- tin roof, hand-painted signboard, limewashed wall, cement floor. Keep it plain: flat paint colors, square corners, drawn SVG icons; no gradients, glass effects, pills or emoji. Opacity modifiers work with named Tailwind colors (`bg-white/10`) but not with CSS variable references.
 
 **Testing:** Vitest + React Testing Library + jsdom. Globals (`test`, `expect`) enabled via `globals: true` in `vitest.config.ts` and typed via `"types": ["vitest/globals"]` in `tsconfig.json`. The `@` alias resolves to the project root. `vitest.setup.ts` imports `@testing-library/jest-dom/vitest`.
 

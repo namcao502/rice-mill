@@ -22,14 +22,14 @@ function Drawing({ children, stroke = '#33271a' }: { children: ReactNode; stroke
 const drawings: Record<ServiceIconName, ReactNode> = {
   mill: (
     <>
-      <path d="M16 52V61M44 52V61" strokeWidth="4" />
-      <path d="M8 4H52L39 17H21Z" fill="#c9c7bc" />
-      <path d="M20 17H40L44 23V33H16V23Z" fill="#a3341f" />
-      <path d="M16 27H7M7 22V32" />
-      <rect x="10" y="33" width="40" height="20" fill="#aeaca1" />
-      <path d="M32 40H44M32 46H44" />
-      <circle cx="20" cy="43" r="6" fill="#4b4a44" />
-      <path d="M50 40L60 48V55L50 50Z" fill="#d9ab45" />
+      <path d="M13 50V60M39 50V60" strokeWidth="4" />
+      <path d="M4 6H48L36 22H16Z" fill="#b8321f" />
+      <rect x="18" y="22" width="16" height="6" fill="#75695a" />
+      <rect x="8" y="28" width="36" height="24" fill="#75695a" />
+      <circle cx="18" cy="40" r="6" fill="#a5a295" />
+      <path d="M30 36H38M30 42H38" />
+      <path d="M44 38L52 43V48L44 46Z" fill="#75695a" />
+      <path d="M42 53H62Q60 61 56 61H48Q44 61 42 53Z" fill="#d1281b" />
     </>
   ),
   paddy: (
@@ -47,8 +47,8 @@ const drawings: Record<ServiceIconName, ReactNode> = {
   ),
   sack: (
     <>
-      <path d="M14 58Q6 36 16 22L25 17L22 6Q32 11 42 6L39 17L48 22Q58 36 50 58Q32 62 14 58Z" fill="#cdb07a" />
-      <path d="M24 17Q32 21 40 17" stroke="#a3341f" strokeWidth="4" />
+      <path d="M14 58Q6 36 16 22L25 17L22 6Q32 11 42 6L39 17L48 22Q58 36 50 58Q32 62 14 58Z" fill="#a94f47" />
+      <path d="M24 17Q32 21 40 17" stroke="#e3b23c" strokeWidth="4" />
       <path d="M22 46Q32 30 42 46Z" fill="#fbf8ee" />
     </>
   ),
@@ -57,13 +57,13 @@ const drawings: Record<ServiceIconName, ReactNode> = {
       <path d="M10 26V58H54V26" fill="#efeadb" />
       <path d="M4 28L32 6L60 28Z" fill="#9c9a8f" />
       <path d="M22 27V19M32 27V11M42 27V19" />
-      <path d="M18 58Q14 46 22 42Q30 46 27 58ZM37 58Q34 46 42 42Q50 46 46 58ZM27 46Q25 36 32 32Q39 36 37 46Z" fill="#cdb07a" />
+      <path d="M18 58Q14 46 22 42Q30 46 27 58ZM37 58Q34 46 42 42Q50 46 46 58ZM27 46Q25 36 32 32Q39 36 37 46Z" fill="#a94f47" />
     </>
   ),
   cart: (
     <>
-      <path d="M24 42V30Q22 20 30 20Q36 20 34 30V42Z" fill="#cdb07a" />
-      <path d="M36 42V32Q34 22 42 22Q50 22 48 32V42Z" fill="#cdb07a" />
+      <path d="M24 42V30Q22 20 30 20Q36 20 34 30V42Z" fill="#a94f47" />
+      <path d="M36 42V32Q34 22 42 22Q50 22 48 32V42Z" fill="#a94f47" />
       <path d="M4 26L14 42H58V48H14" fill="#6d4a2c" />
       <circle cx="36" cy="50" r="10" fill="#9c9a8f" />
       <path d="M36 40V60M26 50H46" />

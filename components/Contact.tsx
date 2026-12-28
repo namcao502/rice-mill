@@ -28,7 +28,7 @@ export default function Contact() {
               <ContactIcon name="place" />
               {contact.addressLabel}
             </dt>
-            <dd className="mt-2 leading-relaxed">
+            <dd className="mt-2 text-pretty leading-relaxed">
               {contact.address}
               <a
                 href={contact.mapHref}
@@ -45,7 +45,7 @@ export default function Contact() {
               <ContactIcon name="clock" />
               {contact.hoursLabel}
             </dt>
-            <dd className="mt-2 leading-relaxed">{contact.hours}</dd>
+            <dd className="mt-2 text-pretty leading-relaxed">{contact.hours}</dd>
           </div>
         </dl>
       </div>

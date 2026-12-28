@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="px-4 sm:px-6">
       <div className="relative mx-auto grid max-w-6xl items-end gap-8 pt-6 lg:grid-cols-[5fr_6fr] lg:gap-10 lg:pt-8">
         <div className="lg:self-center lg:pb-28">
-          <div className="relative border-4 border-(--color-brand-ink) bg-(--color-brand-green) px-5 py-7 text-center text-(--color-brand-light) sm:px-8">
+          <div className="relative border-[10px] border-(--color-brand-wood) bg-(--color-brand-green) outline-3 -outline-offset-3 outline-(--color-brand-ink) px-5 py-7 text-center text-(--color-brand-light) sm:px-8">
             <Nail className="left-2 top-2" />
             <Nail className="right-2 top-2" />
             <Nail className="bottom-2 left-2" />

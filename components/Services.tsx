@@ -19,7 +19,7 @@ export default function Services() {
               </div>
               <div>
                 <h3 className="text-xl font-bold sm:text-2xl">{service.title}</h3>
-                <p className="mt-1 leading-relaxed sm:text-lg">{service.description}</p>
+                <p className="mt-1 text-pretty leading-relaxed sm:text-lg">{service.description}</p>
               </div>
             </article>
           ))}
